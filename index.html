@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Cortes Optimizados</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Calculadora de Cortes Optimizados</h1>
+        
+        <div class="configuracion">
+            <h2>Configuración del Material</h2>
+            <div class="input-group">
+                <label for="largo-material">Largo del material base (m):</label>
+                <input type="number" id="largo-material" value="6" step="any">
+            </div>
+            <div class="input-group">
+                <label for="ancho-corte">Ancho del corte / sangrado (m):</label>
+                <input type="number" id="ancho-corte" value="0.0012" step="any">
+            </div>
+        </div>
+
+        <div class="lista-piezas">
+            <h2>Piezas a Cortar</h2>
+            <div id="piezas-container">
+                </div>
+            <button id="agregar-pieza">+ Agregar Pieza</button>
+        </div>
+
+        <button id="calcular-btn">Calcular Plan de Corte</button>
+
+        <div id="resultados">
+            </div>
+    </div>
+
+</body>
+</html>
