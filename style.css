@@ -131,3 +131,52 @@ button:active {
     font-weight: bold;
     color: #c82333;
 }
+/* --- Estilo para el nuevo botón de Imprimir --- */
+#imprimir-btn {
+    background-color: #6c757d; /* Un color gris neutro */
+    color: white;
+    width: 100%;
+    margin-bottom: 20px; /* Espacio antes de los resultados */
+}
+
+#imprimir-btn:hover {
+    background-color: #5a6268;
+}
+
+
+/* --- Estilos especiales que se aplican SOLO al imprimir --- */
+@media print {
+
+    /* Ocultamos todo lo que no queremos en el papel */
+    body > .container > h1,
+    body > .container > .configuracion,
+    body > .container > .lista-piezas,
+    body > .container > #calcular-btn,
+    #imprimir-btn {
+        display: none;
+    }
+
+    /* Reseteamos estilos del cuerpo y contenedor para la impresión */
+    body, .container {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    /* Hacemos que la sección de resultados ocupe todo el espacio */
+    #resultados {
+        margin-top: 0;
+    }
+    
+    /* Le damos un borde sutil a cada tarjeta de resultado para separarlas */
+    .barra-resultado {
+        border: 1px solid #ccc;
+        page-break-inside: avoid; /* Evita que una tarjeta se corte entre dos páginas */
+    }
+
+    /* Nos aseguramos de que el texto de la merma se imprima en negro */
+    .merma {
+        color: #000 !important;
+    }
+}

@@ -110,43 +110,63 @@ document.addEventListener('DOMContentLoaded', function() {
 
     /**
      * Dibuja el HTML con los resultados del plan de corte.
-     */
-    function mostrarResultados(plan, largoMaterial, kerf) {
-        resultadosContainer.innerHTML = ''; 
+     */// Pega esta función actualizada en tu archivo script.js, reemplazando la original.
 
-        if (plan.length === 0) return;
+function mostrarResultados(plan, largoMaterial, kerf) {
+    resultadosContainer.innerHTML = ''; // Limpiar resultados anteriores
 
-        const resumenDiv = document.createElement('div');
-        resumenDiv.classList.add('resumen');
-        resumenDiv.textContent = `Resultado: Se necesitan ${plan.length} piezas de material base.`;
-        resultadosContainer.appendChild(resumenDiv);
+    if (plan.length === 0) return;
 
-        plan.forEach((barra, index) => {
-            const barraDiv = document.createElement('div');
-            barraDiv.classList.add('barra-resultado');
+    // --- INICIO DE LA MODIFICACIÓN ---
 
-            const conteoPiezas = {};
-            barra.piezas.forEach(p => {
-                conteoPiezas[p] = (conteoPiezas[p] || 0) + 1;
-            });
+    // 1. Crear el botón de imprimir
+    const imprimirBtn = document.createElement('button');
+    imprimirBtn.id = 'imprimir-btn';
+    imprimirBtn.textContent = '🖨️ Imprimir Resultados';
 
-            let piezasHTML = '<ul>';
-            for (const largo in conteoPiezas) {
-                piezasHTML += `<li>- ${conteoPiezas[largo]} pieza(s) de <b>${largo} m</b></li>`;
-            }
-            piezasHTML += '</ul>';
-            
-            const totalSangrado = barra.cortes * kerf;
-            const totalConsumido = barra.largoUsado + totalSangrado;
-            const merma = largoMaterial - totalConsumido;
+    // 2. Asignar el evento de impresión
+    imprimirBtn.addEventListener('click', () => {
+        window.print(); // Abre el diálogo de impresión del navegador
+    });
 
-            barraDiv.innerHTML = `
-                <h3>Material Base #${index + 1}</h3>
-                ${piezasHTML}
-                <p><b>Total cortes:</b> ${barra.cortes}</p>
-                <p class="merma">Merma (sobrante): ${merma.toFixed(4)} m</p>
-            `;
-            resultadosContainer.appendChild(barraDiv);
+    // 3. Añadir el botón al contenedor de resultados
+    resultadosContainer.appendChild(imprimirBtn);
+
+    // --- FIN DE LA MODIFICACIÓN ---
+
+
+    // El resto de la función sigue igual...
+    const resumenDiv = document.createElement('div');
+    resumenDiv.classList.add('resumen');
+    resumenDiv.textContent = `Resultado: Se necesitan ${plan.length} piezas de material base.`;
+    resultadosContainer.appendChild(resumenDiv);
+
+    plan.forEach((barra, index) => {
+        const barraDiv = document.createElement('div');
+        barraDiv.classList.add('barra-resultado');
+
+        const conteoPiezas = {};
+        barra.piezas.forEach(p => {
+            conteoPiezas[p] = (conteoPiezas[p] || 0) + 1;
         });
-    }
+
+        let piezasHTML = '<ul>';
+        for (const largo in conteoPiezas) {
+            piezasHTML += `<li>- ${conteoPiezas[largo]} pieza(s) de <b>${largo} m</b></li>`;
+        }
+        piezasHTML += '</ul>';
+        
+        const totalSangrado = barra.cortes * kerf;
+        const totalConsumido = barra.largoUsado + totalSangrado;
+        const merma = largoMaterial - totalConsumido;
+
+        barraDiv.innerHTML = `
+            <h3>Material Base #${index + 1}</h3>
+            ${piezasHTML}
+            <p><b>Total cortes:</b> ${barra.cortes}</p>
+            <p class="merma">Merma (sobrante): ${merma.toFixed(4)} m</p>
+        `;
+        resultadosContainer.appendChild(barraDiv);
+    });
+}
 });
