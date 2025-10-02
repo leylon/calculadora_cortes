@@ -35,7 +35,7 @@ Al ser un proyecto web estático, no requiere un proceso de instalación complej
 
 1.  **Clonar el repositorio (opción 1)**
     ```bash
-    git clone [https://github.com/tu-usuario/tu-repositorio.git](https://github.com/tu-usuario/tu-repositorio.git)
+    git clone [https://github.com/leylon/calculadora_cortes.git](https://github.com/leylon/calculadora_cortes.git)
     ```
 
 2.  **Descargar los archivos (opción 2)**
